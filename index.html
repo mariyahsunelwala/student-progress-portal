@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a24">
+  <title>Student Progress Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="login-view" id="loginView">
+      <div class="brand-panel">
+        <div class="brand-mark">SP</div>
+        <p class="eyebrow">STUDENT & FAMILY PORTAL</p>
+        <h1>Every step<br><em>counts.</em></h1>
+        <p class="brand-copy">A clear view of your child's learning journey, weekly progress and teacher feedback.</p>
+        <div class="brand-bottom">
+          <span class="dot"></span>
+          Weekly learning updates
+        </div>
+        <div class="decor-ring ring-one"></div>
+        <div class="decor-ring ring-two"></div>
+      </div>
+      <div class="login-panel">
+        <div class="mobile-brand"><div class="brand-mark">SP</div><span>Student Progress Portal</span></div>
+        <div class="login-content">
+          <p class="eyebrow dark">WELCOME BACK</p>
+          <h2>Parent sign in</h2>
+          <p class="subtext">Use the login details provided by your child's teacher.</p>
+          <form id="loginForm" novalidate>
+            <label for="its">Student ITS Number</label>
+            <input id="its" name="its" autocomplete="username" inputmode="numeric" placeholder="Enter ITS Number" required maxlength="50">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required maxlength="256">
+              <button class="show-password" type="button" id="togglePassword" aria-label="Show password">Show</button>
+            </div>
+            <div class="error-message" id="loginError" role="alert" aria-live="polite"></div>
+            <button class="primary-button" id="loginButton" type="submit"><span>Sign in securely</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="help-note"><span class="lock-icon">⌑</span><span>Login details not working? Please contact the class teacher.</span></div>
+        </div>
+        <footer>Student Progress Portal <span>•</span> Private parent access</footer>
+      </div>
+    </section>
+
+    <section class="dashboard-view hidden" id="dashboardView">
+      <header class="topbar">
+        <div class="top-brand"><div class="brand-mark small">SP</div><div><strong>Student Progress Portal</strong><span>Parent dashboard</span></div></div>
+        <button class="logout-button" id="logoutButton">Sign out <span>↗</span></button>
+      </header>
+      <div class="dashboard-content">
+        <div class="welcome-row">
+          <div><p class="eyebrow dark">YOUR CHILD'S LEARNING JOURNEY</p><h1 id="welcomeName">Welcome</h1><p class="subtext" id="studentMeta">Weekly progress overview</p></div>
+          <div class="week-chip"><span class="week-dot"></span><span id="weekLabel">Latest available results</span></div>
+        </div>
+
+        <section class="overview-card">
+          <div><p class="card-kicker">LATEST WEEKLY PERFORMANCE</p><h2 id="latestTotal">—<small>/ 40</small></h2><p class="muted" id="latestWeek">No results published yet</p></div>
+          <div class="score-ring" id="scoreRing"><div><strong id="scorePercent">—</strong><span>overall</span></div></div>
+        </section>
+
+        <div class="section-heading"><div><p class="eyebrow dark">SUBJECT BREAKDOWN</p><h2>Learning at a glance</h2></div><span class="max-note">Each subject is out of 10</span></div>
+        <section class="subject-grid" id="subjectGrid"></section>
+
+        <section class="lower-grid">
+          <div class="panel">
+            <div class="panel-heading"><div><p class="eyebrow dark">WEEK BY WEEK</p><h2>Progress history</h2></div></div>
+            <div id="historyList" class="history-list"><div class="empty-state">Your child's weekly results will appear here once published.</div></div>
+          </div>
+          <div class="panel remarks-panel">
+            <div class="panel-heading"><div><p class="eyebrow dark">TEACHER FEEDBACK</p><h2>Remarks & guidance</h2></div></div>
+            <div id="remarksList" class="remarks-list"><div class="empty-state">Teacher remarks will appear here.</div></div>
+          </div>
+        </section>
+        <p class="privacy-foot">This is a private view of your child's progress. Please do not share your login details.</p>
+      </div>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
